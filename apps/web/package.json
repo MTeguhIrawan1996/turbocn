@@ -7,9 +7,17 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint --max-warnings=0 .",
+    "lint:fix": "eslint . --fix && pnpm run format",
+    "lint:strict": "eslint --max-warnings=0 .",
+    "commit": "cz",
+    "push": "git push -u origin HEAD",
+    "check-types": "tsc --noEmit --incremental false",
+    "format": "prettier -w . --ignore-path ../../.prettierignore",
+    "format:check": "prettier -c . --ignore-path ../../.prettierignore",
+    "find:unused": "next-unused",
+    "prettier:check": "prettier --check \"**/*.{ts,tsx}\"",
+    "prettier:write": "prettier --write \"**/*.{ts,tsx}\""
   },
   "dependencies": {
     "@workspace/ui": "workspace:*",
@@ -24,9 +32,10 @@
     "@types/node": "^25.1.0",
     "@types/react": "^19.2.10",
     "@types/react-dom": "^19.2.3",
-    "@workspace/eslint-config": "workspace:^",
+    "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "eslint": "^9.39.2",
+    "prettier-plugin-tailwindcss": "^0.7.2",
     "typescript": "^5.9.3"
   }
 }
