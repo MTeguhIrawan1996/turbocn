@@ -25,6 +25,9 @@
   "lint-staged": {
     "apps/**/*.{js,jsx,ts,tsx}": [
       "turbo run lint:fix --filter='./apps/*' --"
+    ],
+    "packages/**/*.{js,jsx,ts,tsx}": [
+      "turbo run lint:fix --filter='./packages/*' --"
     ]
   }
 }
